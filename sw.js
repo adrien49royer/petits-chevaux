@@ -1,5 +1,5 @@
 /* Garde le jeu sur l'appareil : il s'ouvre sans connexion, et se met à jour dès qu'il y en a une. */
-const CACHE='recre-23',FICHIERS=['./','jeu.bin','icone.png'];
+const CACHE='recre-24',FICHIERS=['./','jeu.bin','icone.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FICHIERS.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith('recre-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
