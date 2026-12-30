@@ -9,3 +9,4 @@ self.addEventListener('fetch',e=>{
   const garde=()=>caches.match(cle,{ignoreSearch:true});
   e.respondWith(Promise.race([reseau,new Promise((_,non)=>setTimeout(non,3000))]).catch(async()=>await garde()||reseau));
 });
+/* 30/12 */
