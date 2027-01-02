@@ -27,9 +27,9 @@ A.forEach(o=>pose(o,0));if(!dx)requestAnimationFrame(pas)})()</script><script>((
 /* Le jeu est téléchargé, déchiffré, décompressé, puis il remplace cette page. Si le réseau hésite, on réessaie tout seul. */
 (async()=>{const t=document.getElementById('t'),j=document.getElementById('j'),u=j.firstChild,b0=document.getElementById('r'),dit=m=>{t.textContent=m;j.style.display='none'},av=k=>{u.style.transform='scaleX('+Math.max(.05,Math.min(1,k))+')'};let c=new URLSearchParams(location.hash.slice(1)).get('k');try{c?localStorage.setItem('pc_cle',c):c=localStorage.getItem('pc_cle')}catch{}
 b0.onclick=()=>location.reload();if(!c)return dit('Ce jeu est privé. Ouvre-le avec le lien complet.');
-const dort=s=>new Promise(f=>setTimeout(f,s)),o=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0)),F='jeu2.bin?v=57',lit=async(a,q)=>{
+const dort=s=>new Promise(f=>setTimeout(f,s)),o=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0)),F='jeu2.bin?v=58',lit=async(a,q)=>{
   const ab=new AbortController;let vu=Date.now();const g=setInterval(()=>{if(Date.now()-vu>12e3)ab.abort()},1e3);
-  try{const r=await fetch(a,{...q,signal:ab.signal});if(!r.ok)throw Error('réponse '+r.status);const n=+r.headers.get('content-length')||1188244;if(!r.body||!r.body.getReader)return new Uint8Array(await r.arrayBuffer());
+  try{const r=await fetch(a,{...q,signal:ab.signal});if(!r.ok)throw Error('réponse '+r.status);const n=+r.headers.get('content-length')||1188270;if(!r.body||!r.body.getReader)return new Uint8Array(await r.arrayBuffer());
     const l=[],w=r.body.getReader();let s=0;for(;;){const{done,value}=await w.read();if(done)break;vu=Date.now();l.push(value);s+=value.length;av(s/n*.94);t.textContent='Chargement… '+Math.min(99,Math.round(s/n*100))+' %'}const b=new Uint8Array(s);s=0;for(const v of l){b.set(v,s);s+=v.length}return b}finally{clearInterval(g)}};
 let er='';for(let i=0;i<5;i++){try{
   const b=i===4?await lit('jeu.bin',{}):await lit(i?F+'&e='+i+Date.now():F,i?{cache:'reload'}:{});if(b.length<1e5)throw Error('fichier incomplet');t.textContent='C’est parti !';av(1);
